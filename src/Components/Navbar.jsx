@@ -13,7 +13,6 @@ function Navbar() {
     navigate("/signin");
   };
 
-  const activeClass = "bg-gray-700";
 
   return (
     <div className="flex min-h-screen">
@@ -24,7 +23,7 @@ function Navbar() {
           <button
             onClick={() => navigate("/dashboard")}
             className={`block w-full text-left px-4 py-2 rounded-lg mb-3 hover:bg-gray-700 ${
-              location.pathname === "/dashboard" ? activeClass : ""
+              location.pathname === "/dashboard" ? "bg-gray-700" : ""
             }`}
           >
             Dashboard
@@ -33,7 +32,7 @@ function Navbar() {
           <button
             onClick={() => navigate("/posts")}
             className={`block w-full text-left px-4 py-2 rounded-lg hover:bg-gray-700 ${
-              location.pathname === "/posts" ? activeClass : ""
+              location.pathname === "/posts" ? "bg-gray-700" : ""
             }`}
           >
             Create Post
@@ -47,12 +46,6 @@ function Navbar() {
           Logout
         </button>
       </div>
-
-      <DialogAlert
-        isOpen={isAlertOpen}
-        onConfirm={handleLogoutBtn}
-        onCancel={() => setIsAlertOpen(false)}
-      />
 
        <DialogAlert
         isOpen={isAlertOpen}

@@ -4,7 +4,7 @@ function ProtectedRoutes({ children }) {
   const currentUser = JSON.parse(localStorage.getItem("CurrentUser"));
 
   if (!currentUser) {
-    return <Navigate to="/signin" />;
+    return <Navigate to="/signin"/>;
   }
   return children;
 }

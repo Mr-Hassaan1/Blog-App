@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { toast } from "sonner"
+import { toast } from "sonner";
 
 function SignUp() {
   const [firstName, setFirstName] = useState("");
@@ -12,10 +12,13 @@ function SignUp() {
   const [formValidation, setFormValidation] = useState(false);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    localStorage.removeItem("CurrentUser");
+  }, []);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setFormValidation(true);
-    
 
     if (!firstName || !lastName || !email || !password || !confirmPassword)
       return;

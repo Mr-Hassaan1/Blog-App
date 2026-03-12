@@ -13,7 +13,7 @@ function App() {
   return (
     <div>
         
-        <Toaster richColors position="top-center" />
+      <Toaster richColors position="top-center" />
       
       <Routes>
         <Route path="/" element={<SignUp />} />

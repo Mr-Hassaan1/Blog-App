@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -9,6 +9,11 @@ function SignIn() {
   const [validation, setValidation] = useState(false);
 
   const navigate = useNavigate();
+
+useEffect(() => {
+  localStorage.removeItem("CurrentUser");
+}, []);
+
 
   const handleSubmit = (e) => {
     e.preventDefault();

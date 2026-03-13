@@ -49,7 +49,7 @@ function Dashboard() {
 
         <button
           onClick={() => navigate("/posts")}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl shadow-md transition"
+          className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-xl shadow-md transition"
         >
           + New Post
         </button>

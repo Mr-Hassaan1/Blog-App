@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useFormik } from "formik";
 import { useLocation, useNavigate } from "react-router-dom";
+import { createPostSchema } from "../Components/Validation";
 import { toast } from "sonner";
 
 function CreatePosts() {
@@ -9,36 +10,29 @@ function CreatePosts() {
   const editPost = location.state?.post;
   const editIndex = location.state?.index;
 
-  const [title, setTitle] = useState(editPost ? editPost.title : "");
-  const [content, setContent] = useState(editPost ? editPost.content : "");
-  const [validation, setValidation] = useState(false);
+  const formik = useFormik({
+    initialValues: {
+      title: editPost ? editPost.title : "",
+      content: editPost ? editPost.content : "",
+    },
+    validationSchema: createPostSchema,
+    enableReinitialize: true,
+    onSubmit: (values) => {
+      const storedPosts = JSON.parse(localStorage.getItem("posts")) || [];
+      const currentUser = JSON.parse(localStorage.getItem("CurrentUser")) || {};
 
-  useEffect(() => {
-    if (!editPost) {
-      setTitle("");
-      setContent("");
-    }
-  }, [editPost]);
+      if (editPost) {
+        storedPosts[editIndex] = { ...storedPosts[editIndex], title: values.title, content: values.content };
+        toast.success("Post updated successfully!");
+      } else {
+        storedPosts.push({ title: values.title, content: values.content, userEmail: currentUser.email });
+        toast.success("Post created successfully!");
+      }
 
-  function handleFormSubmit(e) {
-    e.preventDefault();
-    setValidation(true);
-    if (!title || !content) return;
-
-    const storedPosts = JSON.parse(localStorage.getItem("posts")) || [];
-    const currentUser = JSON.parse(localStorage.getItem("CurrentUser")) || {};
-
-    if (editPost) {
-      storedPosts[editIndex] = { ...storedPosts[editIndex], title, content };
-      toast.success("Post updated successfully!");
-    } else {
-      storedPosts.push({ title, content, userEmail: currentUser.email });
-      toast.success("Post created successfully!");
-    }
-
-    localStorage.setItem("posts", JSON.stringify(storedPosts));
-    navigate("/dashboard");
-  }
+      localStorage.setItem("posts", JSON.stringify(storedPosts));
+      navigate("/dashboard");
+    },
+  });
 
   return (
     <div className="mt-7 flex justify-center">
@@ -47,20 +41,22 @@ function CreatePosts() {
           {editPost ? "Edit Your Post" : "Create New Post"}
         </h1>
 
-        <form onSubmit={handleFormSubmit} className="space-y-9">
+        <form onSubmit={formik.handleSubmit} className="space-y-9">
           <div>
             <label className="block mb-2 font-semibold text-gray-700">
               Title
             </label>
             <input
               type="text"
+              name="title"
               placeholder="Enter post title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              value={formik.values.title}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
               className="w-full p-3 font-bold border border-gray-300 rounded-lg"
             />
-            {validation && !title && (
-              <p className="text-red-600 text-xs mt-1">Title is required</p>
+            {formik.touched.title && formik.errors.title && (
+              <p className="text-red-600 text-xs mt-1">{formik.errors.title}</p>
             )}
           </div>
 
@@ -69,14 +65,16 @@ function CreatePosts() {
               Content
             </label>
             <textarea
+              name="content"
               placeholder="Write your post here..."
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
+              value={formik.values.content}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
               rows={7}
               className="w-full p-3 border border-gray-300 rounded-lg"
             />
-            {validation && !content && (
-              <p className="text-red-600 text-xs mt-1">Content is required</p>
+            {formik.touched.content && formik.errors.content && (
+              <p className="text-red-600 text-xs mt-1">{formik.errors.content}</p>
             )}
           </div>
 

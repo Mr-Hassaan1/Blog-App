@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import { toast } from "sonner";
 import DialogAlert from "./DialogAlert";
 
 function Navbar() {
@@ -10,6 +11,7 @@ function Navbar() {
 
   const handleLogoutBtn = () => {
     localStorage.removeItem("CurrentUser");
+    toast.success("Logged out successfully!");
     navigate("/signin");
   };
 

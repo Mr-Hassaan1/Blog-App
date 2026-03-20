@@ -1,24 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import { toast } from "sonner";
 import DialogAlert from "../Components/DialogAlert";
 
 function Dashboard() {
-  const [posts, setPosts] = useState([]);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [deleteIndex, setDeleteIndex] = useState(null);
-
   const navigate = useNavigate();
   const currentUser = JSON.parse(localStorage.getItem("CurrentUser")) || {};
 
-  useEffect(() => {
+  const [posts, setPosts] = useState(() => {
     const storedPosts = JSON.parse(localStorage.getItem("posts")) || [];
-    const userPosts = storedPosts.filter(
-      (p) => p.userEmail === currentUser.email,
-    );
-    setPosts(userPosts);
-  }, []);
+    return storedPosts.filter((p) => p.userEmail === currentUser.email);
+  });
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [deleteIndex, setDeleteIndex] = useState(null);
 
   const handleDeleteClick = (index) => {
     setDeleteIndex(index);
